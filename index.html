@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finova Smart Finance Manager - Track income, expenses and savings.">
+    <title>Finova | Smart Finance Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css?v=15">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <span>finova<span class="brand-dot">.</span></span>
+            </div>
+
+            <div class="nav-label">MENU</div>
+
+            <nav class="navigation">
+
+                <a href="#dashboard" class="nav-link active">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+
+                <a href="#transactions" class="nav-link">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    Transactions
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i> Analytics
+                </a>
+
+                <a href="#recurring" class="nav-link">
+                    <i class="fa-solid fa-repeat"></i>
+                    Recurring Payments & Transactions
+                </a>
+
+                <a href="#categoryBudgets" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Category Budgets
+                </a>
+
+                <a href="#budgets" class="nav-link">
+                    <i class="fa-solid fa-bullseye"></i> Budgets
+                </a>
+
+                <a href="#goals" class="nav-link">
+                    <i class="fa-solid fa-piggy-bank"></i> Savings Goals
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="upgrade-card">
+                    <div class="upgrade-icon">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3>Smart Money Habits</h3>
+                    <p>Stay on top of your financial journey.</p>
+                </div>
+
+                <a href="#settings" class="nav-link">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+
+                <div class="profile">
+                    <div class="avatar">DA</div>
+                    <div>
+                        <strong>Danish Aftab</strong>
+                        <small>Personal Account</small>
+                    </div>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <p class="breadcrumb">Pages / Dashboard</p>
+                        <h2>Dashboard</h2>
+                    </div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <div class="date-display">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+
+                    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard -->
+            <section class="welcome-section" id="dashboard">
+
+                <div>
+                    <h1>Welcome back, Danish! 👋</h1>
+                    <p>Here's what's happening with your money today.</p>
+                </div>
+
+                <button class="primary-btn" id="addTransactionBtn">
+                    <i class="fa-solid fa-plus"></i> Add Transaction
+                </button>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <article class="stat-card balance-card">
+
+                    <div class="stat-top">
+                        <span>Total Balance</span>
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalBalance">₹0</h2>
+                    <p class="stat-note">Your current net balance</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Income</span>
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalIncome">₹0</h2>
+                    <p class="stat-note positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        Money received
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Expenses</span>
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalExpenses">₹0</h2>
+                    <p class="stat-note negative">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        Money spent
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Net Savings</span>
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalSavings">₹0</h2>
+                    <p class="stat-note">Income minus expenses</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- Advanced Analytics -->
+            <section class="analytics-section" id="analytics">
+
+                <div class="analytics-heading">
+
+                    <div>
+                        <h2>Advanced Analytics</h2>
+                        <p>Understand your income, expenses and savings.</p>
+                    </div>
+
+                    <span class="analytics-live">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Live Analytics
+                    </span>
+
+                </div>
+
+
+                <!-- Analytics Filters -->
+                <div class="panel analytics-filter-panel">
+
+                    <div class="analytics-filter-heading">
+
+                        <div>
+                            <h3>
+                                <i class="fa-regular fa-calendar"></i>
+                                Select Date Range
+                            </h3>
+                            <p>Choose a period to analyze your transactions.</p>
+                        </div>
+
+                        <button class="text-btn" id="resetAnalyticsBtn" type="button">
+                            Reset
+                        </button>
+
+                    </div>
+
+
+                    <div class="analytics-quick-filters">
+
+                        <button class="range-btn" data-range="7" type="button">
+                            7 Days
+                        </button>
+
+                        <button class="range-btn" data-range="30" type="button">
+                            30 Days
+                        </button>
+
+                        <button class="range-btn" data-range="90" type="button">
+                            3 Months
+                        </button>
+
+                        <button class="range-btn active" data-range="180" type="button">
+                            6 Months
+                        </button>
+
+                        <button class="range-btn" data-range="365" type="button">
+                            1 Year
+                        </button>
+
+                    </div>
+
+
+                    <div class="analytics-date-fields">
+
+                        <div>
+                            <label for="analyticsStartDate">Start Date</label>
+                            <input type="date" id="analyticsStartDate">
+                        </div>
+
+                        <div>
+                            <label for="analyticsEndDate">End Date</label>
+                            <input type="date" id="analyticsEndDate">
+                        </div>
+
+                        <button class="primary-btn" id="applyAnalyticsBtn" type="button">
+                            <i class="fa-solid fa-filter"></i>
+                            Apply Filter
+                        </button>
+
+                    </div>
+
+                    <p class="analytics-range-note" id="analyticsRangeNote"></p>
+
+                </div>
+
+
+                <!-- Analytics Summary -->
+                <div class="analytics-stats-grid">
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-icon green">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                        <p>Total Income</p>
+                        <h3 id="analyticsIncome">₹0</h3>
+                        <span>Money received</span>
+                    </article>
+
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-icon red">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </div>
+                        <p>Total Expenses</p>
+                        <h3 id="analyticsExpenses">₹0</h3>
+                        <span>Money spent</span>
+                    </article>
+
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-icon purple">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                        </div>
+                        <p>Net Savings</p>
+                        <h3 id="analyticsSavings">₹0</h3>
+                        <span>Income minus expenses</span>
+                    </article>
+
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-icon blue">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <p>Transactions</p>
+                        <h3 id="analyticsCount">0</h3>
+                        <span>In selected period</span>
+                    </article>
+
+                </div>
+
+
+                <!-- Analytics Charts -->
+                <div class="charts-grid analytics-charts-grid">
+
+                    <article class="panel chart-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Financial Overview</h3>
+                                <p>Income vs expenses in selected period</p>
+                            </div>
+
+                            <span class="period-tag" id="overviewPeriodTag">
+                                Last 6 months
+                            </span>
+
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="overviewChart"></canvas>
+                        </div>
+
+                    </article>
+
+
+                    <article class="panel chart-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Expense Breakdown</h3>
+                                <p>Category-wise spending</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container doughnut-container">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+
+                        <div id="categoryLegend" class="category-legend"></div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- Transactions -->
+            <section class="panel transactions-panel" id="transactions">
+
+                <div class="panel-header transaction-heading">
+
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Track your latest money movements</p>
+                    </div>
+
+                    <button class="text-btn" id="viewAllBtn" type="button">
+                        View all <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="table-controls">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="searchInput" placeholder="Search transactions..." aria-label="Search transactions">
+                    </div>
+
+                    <select id="filterType" aria-label="Filter transactions">
+                        <option value="all">All transactions</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expenses</option>
+                    </select>
+
+                </div>
+
+
+                <!-- CSV Transfer -->
+                <div class="data-transfer-panel">
+
+                    <div class="data-transfer-info">
+
+                        <div class="data-transfer-icon">
+                            <i class="fa-solid fa-file-csv"></i>
+                        </div>
+
+                        <div>
+                            <h3>Transaction Data</h3>
+                            <p>Export your records or import transactions from a CSV file.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="data-transfer-actions">
+
+                        <button type="button" class="outline-btn" id="exportCsvBtn">
+                            <i class="fa-solid fa-download"></i>
+                            Export CSV
+                        </button>
+
+                        <button type="button" class="outline-btn" id="downloadTemplateBtn">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            CSV Template
+                        </button>
+
+                        <button type="button" class="primary-btn" id="importCsvBtn">
+                            <i class="fa-solid fa-upload"></i>
+                            Import CSV
+                        </button>
+
+                        <input type="file" id="importCsvInput" accept=".csv,text/csv" hidden>
+
+                    </div>
+
+                    <p class="data-transfer-note" id="importStatus" role="status" aria-live="polite">
+                        Supported format: CSV · Maximum file size: 5 MB
+                    </p>
+
+                </div>
+
+
+                <!-- Backup and Restore -->
+                <div class="backup-controls">
+
+                    <button type="button" id="backupBtn" class="csv-btn">
+                        <i class="fa-solid fa-download"></i>
+                        Backup Data
+                    </button>
+
+                    <button type="button" id="restoreBtn" class="csv-btn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Restore Data
+                    </button>
+
+                    <input type="file" id="restoreFileInput" accept=".json,application/json" hidden>
+
+                </div>
+
+
+                <!-- Transaction Table -->
+                <div class="table-wrapper">
+
+                    <table>
+                        <caption class="sr-only">Transactions. Activate a sortable column heading to change the order.</caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="title" aria-label="Sort by transaction">TRANSACTION <i class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="category" aria-label="Sort by category">CATEGORY <i class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                                <th scope="col" aria-sort="descending"><button type="button" class="sort-btn" data-sort="date" aria-label="Sort by date, descending">DATE <i class="fa-solid fa-sort-down" aria-hidden="true"></i></button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="type" aria-label="Sort by type">TYPE <i class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="amount" aria-label="Sort by amount">AMOUNT <i class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                                <th scope="col">ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList"></tbody>
+
+                    </table>
+
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <i class="fa-solid fa-receipt"></i>
+                        <h3>No transactions found</h3>
+                        <p>Add your first transaction to get started.</p>
+                    </div>
+
+                </div>
+
+                <nav class="transaction-pagination" id="transactionPagination" aria-label="Transaction pages">
+                    <p id="transactionPageStatus" role="status" aria-live="polite"></p>
+                    <div class="pagination-actions">
+                        <label for="transactionPageSize">Rows per page</label>
+                        <select id="transactionPageSize" aria-label="Rows per page">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                        <button type="button" class="pagination-btn" id="previousTransactionPage" aria-label="Previous page">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="pagination-btn" id="nextTransactionPage" aria-label="Next page">
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </nav>
+
+            </section>
+
+
+            <!-- Combined Recurring Payments and Transactions -->
+            <section class="panel recurring-panel" id="recurring">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-repeat"></i>
+                            Recurring Payments & Transactions
+                        </h3>
+
+                        <p>
+                            Manage scheduled income, expenses and recurring payments
+                            from one place.
+                        </p>
+                    </div>
+
+                    <button class="primary-btn" id="addRecurringBtn" type="button">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Schedule
+                    </button>
+
+                </div>
+
+
+                <div class="recurring-list" id="recurringList">
+
+                    <p class="recurring-empty">
+                        No recurring schedules yet. Add your first schedule to get started.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Category-wise Budget Tracker -->
+            <section class="panel category-budget-panel" id="categoryBudgets">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-layer-group"></i>
+                            Category-wise Budgets
+                        </h3>
+
+                        <p>
+                            Track spending limits separately for each category.
+                        </p>
+                    </div>
+
+                    <button class="primary-btn" id="addCategoryBudgetBtn" type="button">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Budget
+                    </button>
+
+                </div>
+
+                <div class="category-budget-list" id="categoryBudgetList">
+                    <!-- Category budget cards generated by JavaScript -->
+                </div>
+
+            </section>
+
+
+            <!-- Budget and Multiple Savings Goals -->
+            <!-- Settings -->
+            <section class="panel settings-panel" id="settings">
+                <div class="panel-header">
+                    <div>
+                        <h3><i class="fa-solid fa-gear"></i> Settings</h3>
+                        <p>Personalize and manage your Finova data.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <label for="profileNameInput">Display name</label>
+                        <div class="settings-profile-row">
+                            <input type="text" id="profileNameInput" maxlength="60" autocomplete="name">
+                            <button type="button" class="primary-btn" id="saveProfileBtn">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card settings-toggle-card">
+                        <div>
+                            <strong>Dark mode</strong>
+                            <p>Use the darker interface theme.</p>
+                        </div>
+                        <button type="button" class="settings-toggle" id="settingsThemeBtn" role="switch" aria-checked="false">
+                            <span></span>
+                        </button>
+                    </div>
+
+                    <div class="settings-card settings-danger-card">
+                        <div>
+                            <strong>Reset local data</strong>
+                            <p>Remove transactions and reset all Finova preferences.</p>
+                        </div>
+                        <button type="button" class="danger-btn" id="resetDataBtn">Reset Data</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="bottom-grid">
+
+                <!-- Monthly Budget -->
+                <article class="panel" id="budgets">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Monthly Budget</h3>
+                            <p>Your spending limit</p>
+                        </div>
+
+                        <i class="fa-solid fa-ellipsis more-icon"></i>
+
+                    </div>
+
+
+                    <div class="budget-amount">
+                        <h2 id="budgetSpent">₹0</h2>
+                        <span id="budgetTotal">of ₹20,000</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="budgetProgress"></div>
+                    </div>
+
+                    <p class="budget-caption" id="budgetCaption">
+                        Loading budget...
+                    </p>
+
+                    <button class="outline-btn" id="editBudgetBtn" type="button">
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Budget
+                    </button>
+
+                </article>
+
+
+                <!-- Multiple Savings Goals -->
+                <article class="panel multiple-savings-goals-panel" id="goals">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>
+                                <i class="fa-solid fa-piggy-bank"></i>
+                                Multiple Savings Goals
+                            </h3>
+
+                            <p>Create and track all your savings targets in one place.</p>
+                        </div>
+
+                        <button class="primary-btn" id="addSavingsGoalBtn" type="button">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Goal
+                        </button>
+
+                    </div>
+
+                    <div class="savings-goals-list" id="savingsGoalsList">
+                        <!-- Savings goals are generated by JavaScript -->
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>
+                    © 2026 Finova Finance Manager.
+                    Built for smarter money management.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Transaction Modal -->
+    <div class="modal-overlay" id="transactionModal" role="dialog" aria-modal="true" aria-labelledby="transactionModalTitle" aria-hidden="true">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="transactionModalTitle">Add Transaction</h2>
+                    <p>Enter your financial details below.</p>
+                </div>
+
+                <button class="close-btn" id="closeModal" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+                <label for="transactionTitle">Transaction Name</label>
+
+                <input type="text" id="transactionTitle" placeholder="e.g. Monthly Salary" maxlength="60" required>
+
+
+                <div class="form-row">
+
+                    <div>
+                        <label for="transactionAmount">Amount (₹)</label>
+                        <input type="number" id="transactionAmount" placeholder="5000" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label for="transactionType">Type</label>
+
+                        <select id="transactionType" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <label for="transactionCategory">Category</label>
+
+                <select id="transactionCategory" required>
+                    <option value="Salary">Salary</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+
+                <label for="transactionDate">Date</label>
+                <input type="date" id="transactionDate" required>
+
+
+                <button class="primary-btn submit-btn" type="submit">
+                    <i class="fa-solid fa-check"></i>
+                    Save Transaction
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Combined Recurring Modal -->
+    <div class="modal-overlay" id="recurringModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="recurringModalTitle">
+                        Add Recurring Schedule
+                    </h2>
+
+                    <p id="recurringModalDescription">
+                        Set up a recurring transaction or payment.
+                    </p>
+                </div>
+
+                <button class="close-btn" id="closeRecurringModal" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="recurringForm">
+
+                <!-- Schedule Type -->
+                <label for="recurringKind">Schedule Type</label>
+
+                <select id="recurringKind" required>
+                    <option value="transaction">
+                        Recurring Transaction
+                    </option>
+
+                    <option value="payment">
+                        Recurring Payment / Bill Reminder
+                    </option>
+                </select>
+
+
+                <!-- Schedule Name -->
+                <label for="recurringTitle">Name</label>
+
+                <input type="text" id="recurringTitle" placeholder="e.g. Monthly Rent / Electricity Bill" maxlength="60"
+                    required>
+
+
+                <!-- Amount -->
+                <label for="recurringAmount">Amount (₹)</label>
+
+                <input type="number" id="recurringAmount" placeholder="5000" min="0.01" max="1000000000000" step="0.01"
+                    required>
+
+
+                <!-- Transaction Type -->
+                <div id="recurringTypeGroup">
+
+                    <label for="recurringType">Transaction Type</label>
+
+                    <select id="recurringType" required>
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Category -->
+                <label for="recurringCategory">Category</label>
+
+                <select id="recurringCategory" required>
+                    <option value="Salary">Salary</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+
+                <!-- Frequency -->
+                <label for="recurringFrequency">Repeat Frequency</label>
+
+                <select id="recurringFrequency" required>
+                    <option value="weekly">Every Week</option>
+                    <option value="monthly" selected>Every Month</option>
+                    <option value="yearly">Every Year</option>
+                </select>
+
+
+                <!-- Start / Next Due Date -->
+                <label for="recurringStartDate">
+                    Start Date / Next Due Date
+                </label>
+
+                <input type="date" id="recurringStartDate" required>
+
+
+                <!-- Submit -->
+                <button class="primary-btn submit-btn" type="submit">
+                    <i class="fa-solid fa-repeat"></i>
+                    <span id="recurringSubmitText">Create Schedule</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Category Budget Modal -->
+    <div class="modal-overlay" id="categoryBudgetModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="categoryBudgetModalTitle">
+                        Add Category Budget
+                    </h2>
+
+                    <p>
+                        Set a monthly spending limit for a category.
+                    </p>
+                </div>
+
+                <button class="close-btn" id="closeCategoryBudgetModal" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="categoryBudgetForm">
+
+                <label for="categoryBudgetCategory">
+                    Expense Category
+                </label>
+
+                <select id="categoryBudgetCategory" required>
+
+                    <option value="">Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+
+                <label for="categoryBudgetAmount">
+                    Monthly Budget Amount (₹)
+                </label>
+
+                <input type="number" id="categoryBudgetAmount" min="1" max="1000000000000" step="0.01"
+                    placeholder="Enter budget amount" required>
+
+
+                <button class="primary-btn submit-btn" type="submit">
+                    <i class="fa-solid fa-check"></i>
+                    Save Budget
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Budget Modal -->
+    <div class="modal-overlay" id="budgetModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2>Monthly Budget</h2>
+                    <p>Set your monthly spending limit.</p>
+                </div>
+
+                <button class="close-btn" id="closeBudgetModal" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="budgetForm">
+
+                <label for="budgetInput">Budget amount (₹)</label>
+
+                <input type="number" id="budgetInput" min="1" step="0.01" required>
+
+                <button class="primary-btn submit-btn" type="submit">
+                    Save Budget
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Multiple Savings Goals Modal -->
+    <div class="modal-overlay" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle" aria-hidden="true">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="goalModalTitle">Create Savings Goal</h2>
+                    <p>Set your savings target and track your progress.</p>
+                </div>
+
+                <button class="close-btn" id="closeGoalModal" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="goalForm">
+
+                <label for="goalNameInput">Goal Name</label>
+
+                <input type="text" id="goalNameInput" maxlength="60" placeholder="e.g. New Laptop" required>
+
+
+                <label for="goalTargetInput">Target Amount (₹)</label>
+
+                <input type="number" id="goalTargetInput" min="1" max="1000000000000" step="0.01" placeholder="50000"
+                    required>
+
+
+                <label for="goalSavedInput">Amount Saved (₹)</label>
+
+                <input type="number" id="goalSavedInput" min="0" max="1000000000000" step="0.01"
+                    placeholder="Enter saved amount" required>
+
+
+                <label for="goalDeadlineInput">Target Date (Optional)</label>
+
+                <input type="date" id="goalDeadlineInput">
+
+
+                <button class="primary-btn submit-btn" type="submit">
+                    <i class="fa-solid fa-check"></i>
+                    <span id="goalSubmitText">Save Goal</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Confirmation Dialog -->
+    <div class="modal-overlay confirm-overlay" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" aria-hidden="true">
+        <div class="modal confirm-modal">
+            <div class="modal-header">
+                <div>
+                    <h2 id="confirmTitle">Confirm action</h2>
+                    <p id="confirmMessage"></p>
+                </div>
+            </div>
+            <div class="confirm-actions">
+                <button type="button" class="outline-btn" id="confirmCancelBtn">Cancel</button>
+                <button type="button" class="danger-btn" id="confirmAcceptBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Application JavaScript -->
+    <script src="js/finance-utils.js?v=2"></script>
+    <script src="js/app.js?v=14"></script>
+
+</body>
+
+</html>
